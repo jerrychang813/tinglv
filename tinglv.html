@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>听绿 · 共生语境</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="听绿：让植物、情绪与人建立可见的连接，一个有社交属性的绿植与AI情绪体验品牌。" />
+  <style>
+    :root {
+      --bg: #f3f5f2;
+      --card: #ffffff;
+      --green: #1b6b4b;
+      --text: #1b2733;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* 顶部导航 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(243, 245, 242, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e3e6e1;
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo {
+      font-weight: 700;
+      color: var(--green);
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+      flex: 1;
+    }
+    nav a {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+    nav a.active,
+    nav a:hover {
+      background: #fff;
+      color: var(--green);
+    }
+    .primary-btn {
+      background: var(--green);
+      color: #fff;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .secondary-btn {
+      background: #fff;
+      border: 1px solid #d5e7dc;
+      color: var(--green);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+      min-height: 65vh;
+    }
+    .hero h1 {
+      font-size: 2.7rem;
+      color: var(--green);
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      font-size: 1.02rem;
+      max-width: 32rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+    .hero-visual {
+      background: radial-gradient(circle at top, #ffffff, #e7efe9);
+      border-radius: 1.6rem;
+      min-height: 280px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      text-align: center;
+    }
+    .hero-visual h3 {
+      margin-bottom: 0.4rem;
+      color: var(--green);
+    }
+    .hero-visual p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* section 通用 */
+    section {
+      margin-top: 3rem;
+    }
+    section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .intro {
+      text-align: center;
+      max-width: 48rem;
+      margin: 4rem auto 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1.1rem;
+      padding: 1.2rem 1.1rem 1.1rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+      border: 1px solid rgba(27,107,75,0.03);
+    }
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      color: var(--green);
+    }
+    .card-img {
+      width: 100%;
+      border-radius: 0.8rem;
+      margin-bottom: 0.6rem;
+      background: #dde7dd;
+      height: 160px;
+    }
+
+    /* join */
+    .join {
+      background: #f5f8f5;
+      border-radius: 1.4rem;
+      padding: 3rem 1rem;
+      text-align: center;
+      margin-top: 4rem;
+    }
+    .join p {
+      max-width: 35rem;
+      margin: 0.5rem auto 0;
+    }
+    .join-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.3rem;
+    }
+
+    /* footer */
+    footer {
+      background: #f0f3ef;
+      border-top: 1px solid #dfe3dd;
+      padding: 1.1rem 1rem 1.8rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(27,39,51,0.75);
+    }
+
+    /* 响应式 */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.1rem;
+      }
+      .hero-visual {
+        min-height: 180px;
+      }
+      .join-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header>
+    <div class="nav-inner">
+      <div class="logo">听绿 TingGreen</div>
+      <nav id="top-nav">
+        <a href="#home" class="active">首页</a>
+        <a href="#products">产品系列</a>
+        <a href="#community">共生社群</a>
+        <a href="#lab">实验室</a>
+        <a href="#about">关于</a>
+      </nav>
+      <a href="#join" class="primary-btn">加入听绿</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首页 -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>听绿 · 共生语境</h1>
+        <p>
+          我们把植物、情绪与人连接起来，  
+          用AI、心理学和设计，做一个有社交属性的绿植品牌。  
+          听绿，不是摆设，是能被带走的关系。
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="primary-btn">进入语境</a>
+          <a href="#join" class="secondary-btn">加入社群</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div>
+          <h3>听绿 Mini 系列</h3>
+          <p>小体积 · 有语境 · 可送礼</p>
+          <p style="font-size:0.75rem;opacity:.6;">（此处可换成你的图片 hero.jpg）</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 品牌语境 -->
+    <section class="intro">
+      <h2>我们想做的不是绿植店，而是一种听得见关系的生活方式</h2>
+      <p>
+        从社交绿植、Mini礼品，到AI情绪体验，听绿在做的都是“让人和人更容易开口的东西”。
+        它可以落在线下空间，也可以在线上社群流动。
+      </p>
+    </section>
+
+    <!-- 产品系列 -->
+    <section id="products">
+      <h2>🌱 产品系列</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-img"></div>
+          <h3>听绿 Mini 语境系列</h3>
+          <p>适合送人、空间展示、社群交付的小体积绿植＋文案组合。</p>
+        </div>
+        <div class="card">
+          <div class="card-img"></div>
+          <h3>社交绿植装置</h3>
+          <p>适合咖啡馆、办公室、展览，把绿植变成互动入口。</p>
+        </div>
+        <div class="card">
+          <div class="card-img"></div>
+          <h3>数字心理体验</h3>
+          <p>把你做的AI测评、情绪问诊、小程序入口收进“听绿实验室”。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 共生社群 -->
+    <section id="community">
+      <h2>🤝 听绿共生社群</h2>
+      <p>听绿本身就是个社交品牌，所以社群是主产品，不是附加项。</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>空间共创</h3>
+          <p>带着绿植去不同空间试摆，找最适合听绿的生活场景。</p>
+        </div>
+        <div class="card">
+          <h3>情绪对话</h3>
+          <p>结合你那套AI＋心理学内容，做主题共感夜/线上房间。</p>
+        </div>
+        <div class="card">
+          <h3>品牌联名</h3>
+          <p>和设计、咖啡馆、艺术家做小批量的情绪绿植产品。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实验室 -->
+    <section id="lab">
+      <h2>🧠 听绿实验室</h2>
+      <p>这里是你之前说的脑科学、注意力经济、AI陪伴那些东西的入口。</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>心理测评工具</h3>
+          <p>关系安全感、情绪压抑指数、多巴胺/内啡肽风格，都能挂在这。</p>
+        </div>
+        <div class="card">
+          <h3>AI × 植物交互</h3>
+          <p>做能“反馈情绪”的绿植装置，空间里会有生命感。</p>
+        </div>
+        <div class="card">
+          <h3>内容研究</h3>
+          <p>把你写的《脑部战争》《科技迁移情报》这类内容也能做成栏目。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于 -->
+    <section id="about">
+      <h2>关于听绿</h2>
+      <p>
+        听绿是从AI、心理学、品牌设计交叉出来的一个新品牌原型。
+        我们想做一套“能落地、可复制、又有情绪含量”的生活方式商品，
+        让年轻人之间的礼物和对话不再那么尴尬。
+      </p>
+      <p>合作请邮件：hello@tinggreen.com</p>
+    </section>
+
+    <!-- 加入 -->
+    <section class="join" id="join">
+      <h2>加入听绿</h2>
+      <p>
+        添加微信 <strong>TINGGREEN-2025</strong> 备注「听绿」进入社群。<br />
+        也可以发你现在常用的微信号，我帮你写进这里。
+      </p>
+      <div class="join-buttons">
+        <a href="mailto:hello@tinggreen.com" class="primary-btn">商务合作</a>
+        <a href="#community" class="secondary-btn">查看社群</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 听绿 TingGreen · 做能被带走的关系
+  </footer>
+
+  <script>
+    // 简单的导航高亮
+    const navLinks = document.querySelectorAll('#top-nav a');
+    const sections = [...document.querySelectorAll('main section[id]')];
+
+    window.addEventListener('scroll', () => {
+      const scrollPos = window.scrollY + 120;
+      let current = sections[0].id;
+      sections.forEach(sec => {
+        if (scrollPos >= sec.offsetTop) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        if (a.getAttribute('href') === '#' + current) {
+          a.classList.add('active');
+        } else {
+          a.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
